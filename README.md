@@ -1,2 +1,3 @@
 # job-portal-java
-Simple Job Portal project using Java (OOP, Collections, Sorting)
+This is a simple Job Portal project.
+It allows candidate and company registration and shows eligible candidates.
