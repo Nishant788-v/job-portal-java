@@ -17,11 +17,23 @@ public class JobPortalGUI extends JFrame {
         companies = JobPortal.loadCompanies();
 
         setTitle("Job Portal System");
-        setSize(600, 500);
+        setSize(650, 500);
         setLayout(new BorderLayout());
+        setLocationRelativeTo(null);
 
-        // Buttons Panel
-        JPanel panel = new JPanel(new GridLayout(6, 1, 10, 10));
+        // ===== TITLE =====
+        JLabel title = new JLabel("JOB PORTAL SYSTEM");
+        title.setFont(new Font("Segoe UI", Font.BOLD, 20));
+        title.setHorizontalAlignment(JLabel.CENTER);
+        title.setBorder(BorderFactory.createEmptyBorder(10, 0, 5, 0));
+        add(title, BorderLayout.NORTH);
+
+        // ===== LEFT PANEL =====
+        JPanel panel = new JPanel(new GridLayout(6, 1, 12, 12));
+        panel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
+        panel.setBackground(new Color(40, 40, 60));
+
+        Font btnFont = new Font("Segoe UI", Font.BOLD, 14);
 
         JButton addCandidate = new JButton("Add Candidate");
         JButton addCompany = new JButton("Add Company");
@@ -30,19 +42,49 @@ public class JobPortalGUI extends JFrame {
         JButton checkEligibility = new JButton("Check Eligibility");
         JButton clearScreen = new JButton("Clear Screen");
 
-        panel.add(addCandidate);
-        panel.add(addCompany);
-        panel.add(viewCandidates);
-        panel.add(viewCompanies);
-        panel.add(checkEligibility);
-        panel.add(clearScreen);
+        JButton[] buttons = {addCandidate, addCompany, viewCandidates, viewCompanies, checkEligibility, clearScreen};
+
+        for (JButton btn : buttons) {
+            btn.setFont(btnFont);
+            btn.setBackground(new Color(60, 120, 200));
+            btn.setForeground(Color.WHITE);
+            btn.setFocusPainted(false);
+            btn.setBorder(BorderFactory.createLineBorder(Color.WHITE, 1, true));
+
+            // 🔥 Hover Effect
+            btn.addMouseListener(new java.awt.event.MouseAdapter() {
+                public void mouseEntered(java.awt.event.MouseEvent evt) {
+                    btn.setBackground(new Color(100, 149, 237));
+                }
+
+                public void mouseExited(java.awt.event.MouseEvent evt) {
+                    btn.setBackground(new Color(60, 120, 200));
+                }
+            });
+
+            panel.add(btn);
+        }
 
         add(panel, BorderLayout.WEST);
 
-        // Display Area
+        // ===== DISPLAY AREA =====
         displayArea = new JTextArea();
-        displayArea.setFont(new Font("Monospaced", Font.PLAIN, 14));
-        add(new JScrollPane(displayArea), BorderLayout.CENTER);
+        displayArea.setFont(new Font("Consolas", Font.PLAIN, 14));
+        displayArea.setBackground(new Color(245, 245, 245));
+        displayArea.setBorder(BorderFactory.createLineBorder(Color.GRAY));
+        displayArea.setEditable(false);
+        displayArea.setMargin(new Insets(10, 10, 10, 10));
+
+        JScrollPane scrollPane = new JScrollPane(displayArea);
+        scrollPane.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+
+        add(scrollPane, BorderLayout.CENTER);
+
+        // ===== SUBTITLE =====
+        JLabel subtitle = new JLabel("Manage Candidates & Companies");
+        subtitle.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+        subtitle.setHorizontalAlignment(JLabel.CENTER);
+        add(subtitle, BorderLayout.SOUTH);
 
         // ================= BUTTON ACTIONS =================
 
@@ -82,7 +124,7 @@ public class JobPortalGUI extends JFrame {
 
         // View Candidates
         viewCandidates.addActionListener(e -> {
-            displayArea.setText("=== Candidates ===\n");
+            displayArea.setText("=== Candidates ===\n\n");
             for (Candidate c : candidates) {
                 displayArea.append(c + "\n");
             }
@@ -90,7 +132,7 @@ public class JobPortalGUI extends JFrame {
 
         // View Companies
         viewCompanies.addActionListener(e -> {
-            displayArea.setText("=== Companies ===\n");
+            displayArea.setText("=== Companies ===\n\n");
             for (Company c : companies) {
                 displayArea.append(c + "\n");
             }
@@ -126,4 +168,3 @@ public class JobPortalGUI extends JFrame {
         new JobPortalGUI();
     }
 }
-
