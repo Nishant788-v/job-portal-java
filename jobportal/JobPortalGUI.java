@@ -126,3 +126,4 @@ public class JobPortalGUI extends JFrame {
         new JobPortalGUI();
     }
 }
+
